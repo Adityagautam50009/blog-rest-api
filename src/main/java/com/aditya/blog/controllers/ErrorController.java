@@ -65,5 +65,6 @@ public class ErrorController {
         return new ResponseEntity<>(error, HttpStatus.NOT_FOUND);
     }
 
+
 }
 

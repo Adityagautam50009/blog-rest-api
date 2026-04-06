@@ -11,6 +11,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.Collection;
 import java.util.List;
+import java.util.UUID;
 
 
 @Getter
@@ -18,6 +19,8 @@ import java.util.List;
 public class BlogUserDetails implements UserDetails {
 
     private final User user;
+
+
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
         return List.of(new SimpleGrantedAuthority("ROLE_USER"));
@@ -52,4 +55,9 @@ public class BlogUserDetails implements UserDetails {
     public boolean isEnabled() {
         return true;
     }
+
+    public UUID getId() {
+        return user.getId();
+    }
 }
+

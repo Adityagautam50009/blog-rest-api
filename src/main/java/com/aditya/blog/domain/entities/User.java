@@ -32,6 +32,7 @@ public class User {
 
     // mappedby goes to post class and looks for the author
     // cascadeType.ALL means when the user is deleted the post created by the user is also deleted
+
     @OneToMany(mappedBy = "author", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Post> posts = new ArrayList<>();
 
